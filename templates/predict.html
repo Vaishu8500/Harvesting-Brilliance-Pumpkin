@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pumpkin Classifier</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles/style.css" />
+</head>
+
+<body class="no-bg-page">
+  <div class="main-container">
+    <div class="container-fluid h-100 d-flex align-items-center justify-content-center">
+      <div class="row w-100 justify-content-center">
+        <div class="col-lg-9 col-xl-10">
+          <div class="card border-0 rounded-4">
+            <div class="card-body p-4 p-md-5">
+              <div class="mb-3">
+                <a href="/" class="btn btn-pumpkin fw-semibold px-4">← Home</a>
+              </div>
+
+              <div class="text-center mb-5">
+                <h1 class="display-5 fw-bold text-orange mb-2">
+                  🎃 Pumpkin Classifier
+                </h1>
+                <p class="text-muted fs-5">
+                  Enter morphological measurements to predict seed variety
+                </p>
+              </div>
+
+              <form action="/predict" method="POST">
+                <div class="row g-4">
+                  {% for label, name, placeholder in [
+                  ("Area","Area","52000"), ("Perimeter","Perimeter","820"),
+                  ("Major Axis Length","Major_Axis_Length","420"), ("Minor
+                  Axis Length","Minor_Axis_Length","210"), ("Convex
+                  Area","Convex_Area","53000"), ("Equiv
+                  Diameter","Equiv_Diameter","260"),
+                  ("Eccentricity","Eccentricity","0.82"),
+                  ("Solidity","Solidity","0.96"), ("Extent","Extent","0.72"),
+                  ("Roundness","Roundness","0.91"), ("Aspect
+                  Ratio","Aspect_Ration","2.0"),
+                  ("Compactness","Compactness","0.86") ] %}
+                  <div class="col-md-6 col-lg-4">
+                    <label class="form-label fw-semibold">{{ label }}</label>
+                    <input type="number" step="any" class="form-control form-control-lg" name="{{ name }}"
+                      placeholder="eg: {{ placeholder }}" required />
+                  </div>
+                  {% endfor %}
+                </div>
+
+                <div class="d-grid mt-5">
+                  <button type="submit" class="btn btn-pumpkin btn-lg fw-bold py-3">
+                    Predict Category
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

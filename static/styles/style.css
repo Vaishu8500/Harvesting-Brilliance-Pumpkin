@@ -1,0 +1,220 @@
+/* ================= GLOBAL ================= */
+
+* {
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --sky-blue: #0ea5e9;
+  --green: #22c55e;
+  --dark: #0f172a;
+}
+
+/* ================= ANIMATED BACKGROUND ================= */
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(-45deg, #dbeafe, #bbf7d0, #bae6fd, #86efac);
+  background-size: 400% 400%;
+  animation: gradientMove 12s ease infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ================= MAIN CONTAINER ================= */
+
+.main-container {
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* ================= GLASS CARD ================= */
+
+.card {
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(20px);
+  border-radius: 30px !important;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15) !important;
+  padding: 25px;
+  transition: 0.4s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+/* ================= HOME LINK ================= */
+
+a {
+  font-weight: 600;
+  color: var(--sky-blue);
+  text-decoration: none;
+  padding: 8px 18px;
+  border-radius: 25px;
+  background: rgba(14, 165, 233, 0.1);
+  transition: 0.3s ease;
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+a:hover {
+  background: var(--sky-blue);
+  color: white;
+}
+
+/* ================= TITLE WITH ICON ================= */
+
+h1 {
+  font-size: 40px;
+  font-weight: 800;
+  text-align: center;
+  color: var(--dark);
+  margin-bottom: 10px;
+  position: relative;
+}
+
+/* Pumpkin Icon in Gradient Circle */
+h1::before {
+  content: "🎃";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  height: 65px;
+  margin-right: 15px;
+  font-size: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sky-blue), var(--green));
+  box-shadow: 0 10px 25px rgba(34, 197, 94, 0.4);
+  vertical-align: middle;
+  animation: floatIcon 3s ease-in-out infinite;
+}
+
+/* Floating animation */
+@keyframes floatIcon {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Subtitle */
+p {
+  text-align: center;
+  color: #475569;
+  font-weight: 500;
+  margin-bottom: 35px;
+}
+
+/* ================= LABEL ================= */
+
+label {
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 6px;
+}
+
+/* ================= INPUT FIELDS ================= */
+
+input {
+  border-radius: 14px !important;
+  border: 2px solid #e2e8f0 !important;
+  padding: 12px !important;
+  transition: 0.3s ease;
+}
+
+input:focus {
+  border-color: var(--green) !important;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2) !important;
+  outline: none;
+}
+
+/* ================= PREDICT BUTTON ================= */
+
+button {
+  display: block;
+  margin: 40px auto 10px auto;
+  background: linear-gradient(135deg, var(--sky-blue), var(--green));
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 14px 45px;
+  border: none;
+  border-radius: 35px;
+  box-shadow: 0 12px 30px rgba(34, 197, 94, 0.4);
+  transition: 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 18px 45px rgba(14, 165, 233, 0.5);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 992px) {
+  h1 {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 15px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 22px;
+  }
+
+  input {
+    padding: 10px !important;
+  }
+}
+/* ================= HOME BUTTON STYLE ================= */
+
+a {
+  text-decoration: none;
+}
+
+a[href="/"] {
+  display: inline-block;
+  padding: 10px 22px;
+  background: linear-gradient(135deg, #0ea5e9, #22c55e);
+  color: white;
+  font-weight: 600;
+  border-radius: 10px;
+  box-shadow: 0 6px 15px rgba(34, 197, 94, 0.3);
+  transition: all 0.3s ease;
+}
+
+/* Hover effect same as Predict button */
+a[href="/"]:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(34, 197, 94, 0.5);
+}
+
